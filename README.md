@@ -1,59 +1,71 @@
-# Loan-Default-Prediction
-# Financial Return Categorization using Machine Learning
-This repository contains an end-to-end data science and machine learning pipeline designed to predict and classify financial return categories (`retcat`). The project implements, benches, and compares multiple predictive models to identify the most accurate framework for performance classification.
+# Bank Loan Default Prediction / Return Categorization
+Machine Learning project focused on predicting return categories using financial ratios from a multi-year company dataset.
 
-## 📌 Project Overview
-The objective of this project is to analyze historical financial metrics to classify returns into distinct risk or performance categories. By automating this process, the pipeline serves as a scalable tool for corporate finance analysis, investment tracking, and data-driven decision-making.
+## Project Overview
+This project applies multiple classification algorithms to predict the return category (`retcat`) of companies based on key financial indicators such as Price-to-Earnings, Price-to-Sales, Price-to-Book Value, and Price-to-Cash Flow ratios. The goal is to evaluate which models perform best in classifying positive and negative return outcomes.
 
-The project fulfills a structured financial data analysis workflow:
-1. **Data Cleaning & Management:** Resolving structural missing data points.
-2. **Feature Engineering:** Label encoding categorical targets and standardizing feature spaces.
-3. **Multi-Model Benchmarking:** Training and evaluating 6 distinct machine learning algorithms.
+### Objectives
+- Clean and preprocess financial panel data
+- Apply multiple classification models for return categorization
+- Compare model performance using accuracy, classification reports, and confusion matrices
+- Identify the most effective algorithm for this prediction task
 
----
+## Tools & Technologies
 
-## 📊 Dataset & Preprocessing
-* **Primary Dataset:** `USA-RV (Dataset).xlsx`
-* **Target Variable:** `retcat` (Categorical return classification)
-* **Missing Value Management:** Handled uniformly using median imputation to preserve data distribution stability.
-* **Feature Scaling:** Applied `StandardScaler` to normalize numerical variables, ensuring distance-based and gradient-based algorithms perform optimally.
+- **Python** (Pandas, NumPy)
+- **Scikit-learn** (Logistic Regression, Decision Tree, Random Forest, SVM, KNN, Naive Bayes)
+- **Data Preprocessing**: StandardScaler, LabelEncoder, SimpleImputer
 
----
+## Dataset
 
-## 🤖 Implemented Models
-To find the optimal predictive architecture, the dataset was evaluated across a diverse suite of classical machine learning algorithms using a **70% training and 30% testing split**:
+- **Source**: USA-RV Dataset
+- **Features**:
+  - PriceEarnings
+  - PriceSales
+  - PriceBV (Price-to-Book Value)
+  - PriceCF (Price-to-Cash Flow)
+  - Companycode
+  - Year
+- **Target Variable**: `retcat` (Return Category: -1 or 1)
 
-* **Logistic Regression** (Optimized with extended iterations)
-* **Decision Tree Classifier**
-* **Random Forest Classifier** (Ensemble-based learning)
-* **Support Vector Machine (SVM)**
-* **Gaussian Naive Bayes**
-* **K-Nearest Neighbors (KNN)**
+## Project Workflow
 
----
+1. **Data Preprocessing**
+   - Handled missing values using median imputation
+   - Encoded the target variable
+   - Standardized features using StandardScaler
+   - Split data into training and testing sets (70/30)
 
-## 📈 Evaluation Matrix
-Models are rigorously tested to ensure generalizability and prevent overfitting using:
-* **Stratified K-Fold Cross-Validation** (Ensuring class balance across training folds)
-* **Accuracy Scores**
-* **Precision, Recall, and F1-Scores** 
-* **Confusion Matrices**
+2. **Model Training & Evaluation**
+   - Trained and evaluated the following models:
+     - Logistic Regression
+     - Decision Tree
+     - Random Forest
+     - Support Vector Machine (SVM)
+     - K-Nearest Neighbors (KNN)
+     - Naive Bayes
+   - Used Stratified K-Fold Cross-Validation
+   - Compared models using Accuracy, Classification Report, and Confusion Matrix
 
----
+## Key Results
 
-## 🛠️ Tech Stack & Libraries
-* **Language:** Python
-* **Data Manipulation:** `pandas`, `numpy`
-* **Machine Learning Framework:** `scikit-learn`
-* **File Processing:** `openpyxl` (for Excel dataset ingestion)
-* **Deep Learning Architecture:** `tensorflow` / `keras` (Environment configured)
+- Multiple classification models were tested to identify the best-performing algorithm for return categorization.
+- Random Forest and other ensemble methods were evaluated for balancing precision and recall.
+- Cross-validation was applied to ensure more reliable performance estimates.
 
----
+## Skills Demonstrated
 
-## 🚀 How to Run
+- Data Cleaning & Preprocessing
+- Feature Scaling & Encoding
+- Supervised Machine Learning (Classification)
+- Model Evaluation & Comparison
+- Cross-Validation Techniques
 
-### 1. Prerequisites
-Install the required dependencies using pip:
-```bash
-pip install pandas numpy scikit-learn openpyxl tensorflow
-python Loan_Deafault.py
+## How to Use
+
+1. Clone this repository
+2. Install the required libraries:
+   ```bash
+   pip install pandas numpy scikit-learn
+
+Feel free to star this repository if you find it useful!   
